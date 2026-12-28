@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A rose for Gül</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A birthday card webpage for Gül. Tap the button and a rose blooms petal by petal, then a happy birthday message appears in Turkish and English. Dark plum background with a red rose.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* one centred card: greeting, rose, button, message */
+:root{--bg:#2a0f22;--fg:#fbeef1;--soft:#d9b3c0;--r1:#8e0f2e;--r2:#b81a3c;--r3:#d9385a;--r4:#ee6f86;--leaf:#4f8a5b;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:1rem/1.6 Nunito,system-ui,sans-serif;text-align:center}
+main{max-width:26rem;margin:auto;padding-block:2rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 3rem/1.15 "Dancing Script",cursive;margin:0}
+svg{width:100%;max-width:19rem;height:auto}
+.p{transform-box:view-box;transform-origin:150px 130px;transform:scale(.3) rotate(-60deg);transition:transform 1.4s cubic-bezier(.2,.8,.3,1.1)}
+.open .p{transform:none}
+button{font:700 1rem Nunito,system-ui,sans-serif;background:var(--r3);color:#fff;border:0;border-radius:99px;padding:.8rem 2rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+#msg p{margin:.6rem 0}
+#msg small{color:var(--soft);display:block;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.p{transition:none}}
+</style>
+<main>
+<h1>Gül için</h1>
+<p>Bir gül, sadece senin için.</p>
+<svg id="rose" viewBox="0 0 300 340" role="img" aria-label="A red rose"></svg>
+<button id="btn">Dokun 🌹 Tap</button>
+<div id="msg" hidden aria-live="polite">
+<h1>İyi ki doğdun, Gül!</h1>
+<p>Yeni yaşın sana mutluluk, sağlık ve bol bol gülümseme getirsin.<small>Happy birthday, Gül. May your new year bring you happiness, health and lots of smiles.</small></p>
+<p>Bu gül hiç solmayacak.<small>This rose will never fade.</small></p>
+</div>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("rose");
+function el(tag,a,parent=svg){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e}
+el("path",{d:"M150 130 Q140 250 155 335",stroke:"var(--leaf)","stroke-width":8,fill:"none","stroke-linecap":"round"});
+el("path",{d:"M148 265 Q95 225 70 255 Q105 295 148 265Z",fill:"var(--leaf)"});
+el("path",{d:"M149 290 Q200 245 232 272 Q195 320 149 290Z",fill:"var(--leaf)"});
+[[7,105,62,"var(--r1)",0],[6,80,52,"var(--r2)",30],[5,58,42,"var(--r3)",10],[4,38,30,"var(--r2)",45],[3,22,19,"var(--r4)",0]].forEach(([n,len,w,c,off],i)=>{
+  for(let j=0;j<n;j++){
+    const g=el("g",{transform:`rotate(${off+j*360/n} 150 130)`}),p=el("g",{class:"p"},g);
+    p.style.transitionDelay=(4-i)*.25+j*.04+"s";
+    el("path",{d:`M150 130 C${150-w} ${130-len*.35} ${150-w*.8} ${130-len*1.1} 150 ${130-len} C${150+w*.8} ${130-len*1.1} ${150+w} ${130-len*.35} 150 130Z`,fill:c,stroke:"var(--r4)","stroke-width":1.2},p);
+  }
+});
+el("circle",{cx:150,cy:130,r:13,fill:"var(--r1)"});
+el("path",{d:"M145 131 q4 -9 10 -2 q1 9 -9 7",fill:"none",stroke:"var(--r4)","stroke-width":2});
+const btn=document.getElementById("btn"),msg=document.getElementById("msg");
+btn.onclick=()=>{svg.classList.add("open");btn.hidden=true;setTimeout(()=>msg.hidden=false,1600)};
+</script>
+
+</body></html>
